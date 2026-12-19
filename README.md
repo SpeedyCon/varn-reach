@@ -4,7 +4,7 @@
 Pick a rank and command it. An AI holds every rank you don't, on both sides: orders flow down, reports flow up,
 and the war keeps going while you look elsewhere.
 
-### ▶ [Play it in your browser](https://YOUR-USERNAME.github.io/varn-reach/)
+### ▶ [Play it in your browser]([https://speedycon.github.io/varn-reach/])
 
 Free, nothing to install. **Works best on a computer with a mouse and keyboard** — it isn't made for phones or tablets.
 Tested in Chrome and Safari.
