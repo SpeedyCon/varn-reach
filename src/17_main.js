@@ -239,7 +239,7 @@ function startRole() {
 // ---- where the game lives on GitHub ----
 // Played from GitHub Pages (https://NAME.github.io/REPO/), the game works out its own repository for the
 // "Report a bug" and "Source code" links. Hosted anywhere else, put the repository's address here.
-const REPO_URL = '';
+const REPO_URL = 'https://github.com/SpeedyCon/varn-reach';   // (the in-game Report a bug and Source code links)
 function repoUrl() {
   if (REPO_URL) return REPO_URL.replace(/\/+$/, '');
   try {

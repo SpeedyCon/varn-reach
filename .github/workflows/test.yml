@@ -1,0 +1,33 @@
+# On every push and pull request: build the game, check the page's script, and run the simulation
+# tests. checks.js and glitch_check.js check results; the others play out battles and whole campaigns
+# headless and fail if anything crashes.
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python3 build.py
+      - name: Check the built page
+        run: node test/check_build.js
+      - name: Results (sectors, galaxy, pathfinding, a battle, ion strike, a few days of war)
+        run: node test/checks.js
+      - name: Soldiers don't step back and forth, get stuck or hold fire
+        run: node test/glitch_check.js 90 2 7
+      - name: A battle
+        run: node test/tac_test.js
+      - name: Battle maps
+        run: node test/maps_test.js
+      - name: Moving armies, withdrawals, battle endings
+        run: node test/flows_test.js
+      - name: A whole campaign
+        run: node test/camp_test.js
